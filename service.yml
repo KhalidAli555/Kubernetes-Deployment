@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-service
+spec:
+  selector:
+    app: fastapi-app   # ye label deployment.yaml me match hona chahiye
+  ports:
+    - protocol: TCP
+      port: 8000       # cluster me expose hoga
+      targetPort: 8000 # container ka port
+      nodePort: 30080  # NodePort (browser se access karne ke liye)
+  type: NodePort

@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: "${env.BRANCH_NAME}", url: 'https://github.com/KhalidAli555/docker-swarm-app.git'
+                git branch: "${env.BRANCH_NAME}", url: 'https://github.com/KhalidAli555/Kubernetes-Deployment.git'
             }
         }
 
@@ -32,9 +32,15 @@ pipeline {
             }
         }
 
-        stage('Deploy to Swarm') {
+        stage('Deploy to Kubernetes') {
             steps {
-                sh "IMAGE_TAG=${env.BRANCH_NAME}-${env.BUILD_NUMBER} DOCKERHUB_USER=khalidali07 docker stack deploy -c docker-compose.yml fastapiapp"
+                withCredentials([file(credentialsId: 'kubeconfig-cred', variable: 'KUBECONFIG_FILE')]) {
+                    sh '''
+                        export KUBECONFIG=$KUBECONFIG_FILE
+                        kubectl apply -f deployment.yml
+                        kubectl apply -f service.yml
+                    '''
+                }
             }
         }
     }
