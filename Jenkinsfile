@@ -39,6 +39,7 @@ pipeline {
                         export KUBECONFIG=$KUBECONFIG_FILE
                         kubectl apply -f deployment.yml
                         kubectl apply -f service.yml
+                        kubectl get nodes
                     '''
                 }
             }
